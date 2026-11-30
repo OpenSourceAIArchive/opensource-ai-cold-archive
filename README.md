@@ -17,25 +17,43 @@ An independent, non-commercial initiative dedicated to locally archiving open-so
 * **Pre-Flight Verification:** Validates metadata, license approvals, byte sizes, and drive capacity before downloading.
 * **Self-Contained Snapshots:** Downloads complete model directories with zero symlinks for total offline portability.
 * **Strict Offline Verifier:** Enforces offline flags, validates binary headers (`.safetensors`, `.gguf`), and runs local file checks.
+* **Offline Inference Validation:** Loads archived snapshots into GPU VRAM or CPU RAM (`verify_inference.py`) to confirm zero runtime corruption.
 * **Self-Updating Catalog:** Automatically marks completion checkmarks once models pass offline verification.
 
 ---
 
 ## Repository Contents
 
-* **`scripts/`**: Includes `offline_ai_model_archive_v4_rMk4SB.py` (72 general/specialized open models) and `offline_ai_model_archive_gated_v5_qQG6fV.py` (25 gated Hugging Face model families).
-* **`docs/`**: Features reference documentation such as `Gated Hugging Face Free Models.pdf`.
+* **`scripts/`**:
+  * `offline_ai_model_archive_v4.py` — Archives 72 general and specialized open-source models.
+  * `offline_ai_model_archive_gated_v5.py` — Archives 25 gated Hugging Face model families.
+  * `verify_inference.py` — Offline GPU/CPU inference verifier for `.gguf` and `.safetensors` snapshots.
+* **`docs/`**:
+  * `Gated_Hugging_Face_Free_Models_v2.pdf` — Reference guide for gated model approvals and local runtimes.
+  * `Open_Source_AI_Models_Consolidated_Directory.pdf` — Consolidated catalog of indexed models.
+
+---
 
 ## Quick Start
 
-Requires Python 3.8+ and `huggingface_hub`. Run the archiving scripts via terminal:
+Requires Python 3.8+ and `huggingface_hub` (plus `llama-cpp-python` or `transformers` + `torch` for inference verification).
+
 ```bash
-python3 scripts/offline_ai_model_archive_v4_rMk4SB.py
-python3 scripts/offline_ai_model_archive_gated_v5_qQG6fV.py
+# 1. Archive open-source models
+python3 scripts/offline_ai_model_archive_v4.py
+python3 scripts/offline_ai_model_archive_gated_v5.py
+
+# 2. Verify archived weights offline (auto-detects CUDA GPU or falls back to CPU)
+./scripts/verify_inference.py /path/to/archived/model_folder
 ```
+
+---
 
 ## Hardware Donations & Contact
 
-This non-commercial project relies on repurposed or retired SATA hard drives (1TB+) for cold storage. 
+This non-commercial project relies on repurposed or retired hardware for long-term AI preservation:
+
+* **Cold Storage:** Retired 1TB+ SATA hard drives for air-gapped snapshot archiving.
+* **Verification Compute:** Retired GPUs (8GB+ VRAM) to accelerate offline inference validation via `verify_inference.py`.
 * **Email:** [hardware.openarchive@gmail.com](mailto:hardware.openarchive@gmail.com)
 * **Location:** Greater Noida / Noida / Delhi NCR
