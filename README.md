@@ -1,3 +1,12 @@
+![Open-Source AI Cold-Storage Archive Banner](assets/banner.png)
+
+<p align="center">
+  <img src="https://shields.io" alt="Python 3.8+">
+  <img src="https://shields.io" alt="100% Offline">
+  <img src="https://shields.io" alt="97 Models Indexed">
+  <img src="https://shields.io" alt="MIT License">
+</p>
+
 # Open-Source AI Cold-Storage Archive
 
 An independent, non-commercial initiative dedicated to locally archiving open-source AI models, weights, tokenizers, and configurations onto offline cold storage to ensure long-term local accessibility without reliance on cloud infrastructure.
