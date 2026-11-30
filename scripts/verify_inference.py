@@ -82,7 +82,7 @@ def verify_safetensors(model_dir: Path, prompt: str, device: str) -> bool:
     model = AutoModelForCausalLM.from_pretrained(
         str(model_dir),
         local_files_only=True,
-        torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+        dtype=torch.float16 if device == "cuda" else torch.float32,
         device_map="auto" if device == "cuda" else None,
         low_cpu_mem_usage=True,
     )
