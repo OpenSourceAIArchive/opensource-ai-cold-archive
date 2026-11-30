@@ -1,10 +1,10 @@
 ![Open-Source AI Cold-Storage Archive Banner](assets/banner.png)
 
 <p align="center">
-  <img src="https://shields.io" alt="Python 3.8+">
-  <img src="https://shields.io" alt="100% Offline">
-  <img src="https://shields.io" alt="97 Models Indexed">
-  <img src="https://shields.io" alt="MIT License">
+  <img src="https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge" alt="Python 3.8+">
+  <img src="https://img.shields.io/badge/Mode-100%25%20Offline-brightgreen?style=for-the-badge" alt="100% Offline">
+  <img src="https://img.shields.io/badge/Models%20Indexed-97-orange?style=for-the-badge" alt="97 Models Indexed">
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="MIT License">
 </p>
 
 # Open-Source AI Cold-Storage Archive
